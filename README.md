@@ -77,12 +77,12 @@ label "[refereed]" means exactly that.
 
 ## Later results on individual values (in a separate repository)
 
-Added 2026-12-05. For this sequence it is now machine-checked in Lean that **4 and 5 occur infinitely often**
-(3 was known). The argument for 5 was found by a different AI model (OpenAI Codex) and formalized and refereed by
+Added 2026-12-05. For this sequence it is now machine-checked in Lean that **4, 5 and 6 occur infinitely often**
+(3 was known). The arguments for 5 and 6 were found by a different AI model (OpenAI Codex) and formalized and refereed by
 Claude; no human has refereed it. The Lean modules import this library and live, with notes and the referee
 reports, in https://github.com/jacksundaynature/a384336-lagged-divisor-counting (`notes/10_parent_five.md`,
-`lean/Landing/PFive.lean`, `PFour.lean`). That repository is mainly about the lag-1 variant OEIS A384336.
-Open: whether 6, and every value, occurs infinitely often.
+`lean/Landing/PFive.lean`, `PFour.lean`, `P6Final.lean`). That repository is mainly about the lag-1 variant OEIS
+A384336. Open: whether 7, and every value, occurs infinitely often.
 
 ## Open problems
 
