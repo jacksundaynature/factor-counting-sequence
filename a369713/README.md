@@ -67,13 +67,19 @@ bound for the number of critical chains, has per-step growth rate 2.67, 3.19, 3.
 Current reductions (all exact, verified numerically for k ≤ 18, none closing the problem): the top value is a
 signed sum over unit-bump walks (controlled by `upper_bounds.md`) of a merged-survivor sum M at the endpoint plus
 terminal values at partitions with at most one part 1; so S(k) ≤ C^k would follow from |M| ≤ C^k and a bound on
-that terminal column. For cores with two parts ≥ 2 the bound is proved (up to one routine lemma not yet written
-out). Data-supported but unproved: every core is dominated, up to a factor e^{c|ν|}, by the core 2^ℓ with the same
+that terminal column. Proved (`upper_bounds.md` §9–§12): for cores with two parts ≥ 2,
+|μ((p,q) ∪ 1^m, (p+q+m))| ≤ P(k)·5.22^m with a polynomial P independent of p, q (Theorem 11.1); and for every fixed
+number ℓ of parts ≥ 2, |μ(ν ∪ 1^m, (|ν|+m))| ≤ D_ℓ P_ℓ(k)·5.22^m (Theorem 12.1), so the growth rate in the number of
+ones is bounded by an absolute constant. The open problem is the dependence of the constant on the core: exact data
+(k ≤ 30) show D_ℓ is not exponential in ℓ (staircase cores give about (ℓ−1)!), but is consistent with a bound
+B^{|ν|} in the size of the core.
+Data-supported but unproved: every core is dominated, up to a factor e^{c|ν|}, by the core 2^ℓ with the same
 number of parts.
 
 ## Contents
 
-- `upper_bounds.md`: the self-contained proof of the exponential bound on the equal-length and +1 layers.
+- `upper_bounds.md`: self-contained proofs of the exponential bound on the equal-length and +1 layers (§0–§8),
+  the assembly lemma (§9), the 2-bin lemma (§10), the two-part-core theorem (§11) and the fixed-ℓ theorem (§12).
 - `proofs.md`: partial results with paper proofs (and the dominant-part formula, numerical only):
   - the **support lemma**: μ(x, w) = 0 when w has no part 1 and at least ℓ₂(x) + 2 parts (ℓ₂ = number of parts ≥ 2);
   - the "one more part" recursion and **Lemma 2** (for w without parts ≤ 2, μ_𝒩(ν, w) ≠ 0 only if ℓ(w) ≤ ℓ(ν));
