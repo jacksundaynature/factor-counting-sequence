@@ -56,8 +56,20 @@ superexponentially (70, 716, 10660, 181270, 4082978 for k = 10..18), so a second
 Obstructions. The bounds proved here cover the layers where the bottom and the top have the same number of parts
 or one more; the remaining "merge" layer, which contains the top value μ(ν, (k)), needs a bound on a signed chain
 count over steps that may create parts, and that step relation is not transitive. A lexicographic discrete Morse
-matching (Babson–Hersh) gives |μ| ≤ #critical chains; an exponential bound would follow if a certain encoding of
-critical chains is injective, which holds in all cases tested (k ≤ 13) but is not proved.
+matching (Babson–Hersh) gives |μ| ≤ #critical chains, and chains along which the created part sizes strictly
+increase are counted by merge trees (at most about 3^k). But this route is closed: at sum coincidences
+(a+b = c+d) a rank-2 interval has more than two atoms and all but one of its chains are skippable under any
+lexicographic order; an encoding of critical chains by (merge tree, descent positions, delayed set) collides at
+k = 16; and an exact dynamic programme over covers shows that the number of chains skippable at every rank, a lower
+bound for the number of critical chains, has per-step growth rate 2.67, 3.19, 3.63, 3.99, 4.30 at k = 20, 30, 40,
+50, 60 (it keeps rising), while S(k) has rate about 2.
+
+Current reductions (all exact, verified numerically for k ≤ 18, none closing the problem): the top value is a
+signed sum over unit-bump walks (controlled by `upper_bounds.md`) of a merged-survivor sum M at the endpoint plus
+terminal values at partitions with at most one part 1; so S(k) ≤ C^k would follow from |M| ≤ C^k and a bound on
+that terminal column. For cores with two parts ≥ 2 the bound is proved (up to one routine lemma not yet written
+out). Data-supported but unproved: every core is dominated, up to a factor e^{c|ν|}, by the core 2^ℓ with the same
+number of parts.
 
 ## Contents
 
