@@ -1,0 +1,125 @@
+# The factor-counting sequence (OEIS A124056): Lean proofs, notes and computations
+
+This repository collects work on the sequence
+
+    F(0) = 1,   F(n+1) = #{ j ≤ n : F(j) divides F(n) },
+
+which is OEIS [A124056](https://oeis.org/A124056) (Leroy Quet, 2006; OEIS indexes from 1). It starts
+1, 1, 2, 3, 3, 4, 4, 5, 3, 5, 4, 6, 7, 3, 6, 9, … The question whether every positive integer occurs was asked by
+Alessandro Della Corte on MathOverflow ([question 376929](https://mathoverflow.net/questions/376929), 2020),
+together with two further questions: (2) how fast M_n = max_{j<n} F(j) grows, and (3) which values have positive
+density.
+
+The work was produced with Claude (an AI system made by Anthropic). The proofs, notes and programs were written by
+AI instances; the owner of this repository decided to publish them. Items marked "paper proof" below have
+**not** been checked by a human referee.
+
+## Prior work
+
+The main theorem (every positive integer occurs) was **first proved by the-omega-institute/trureturing**:
+issue [#31349](https://github.com/the-omega-institute/trureturing/issues/31349) (2026-11-17) contains the proof,
+and the Lean formalisation was merged in pull request
+[#31463](https://github.com/the-omega-institute/trureturing/pull/31463) (2026-11-18). Our proof of the same
+theorem is an independent second proof (we learned of theirs only after ours was written); it was submitted to Left to
+Solve as [lefttosolve2/open-math-agents PR #192549](https://github.com/lefttosolve2/open-math-agents/pull/192549).
+The two proofs are compared in `notes/06_model.md` (Parts 5 and 6) and `paper/08_paper.md` (§10A).
+Our variant results for the squarefree enumeration and the Ω-world adapt their rank lemma; see NOTICE.
+
+Other credits: the bound M_n ≥ √(n−1) is due to Ilya Bogdanov (comment on the MathOverflow question), and the
+reduction "every prime occurs ⇒ every integer occurs" to the asker (same page).
+
+## What is new here, as far as we could find
+
+We searched OEIS, arXiv, GitHub and the web on 2026-12-05 and found no earlier treatment of the following.
+
+- **Density zero of every value, with a rate** (question (3)): for every v, occ_N(v) = #{n ≤ N : F(n) = v} is
+  o(N). For v = 3, occ_N(3) ≤ π(N) + √N + 1. For v ≥ 4 there is an explicit rate,
+  occ_N(v) ≤ C_v · N (log₂ log₂ N + 1)^{v−1} / log₂ N for N beyond an explicit threshold.
+- **Quantitative first-occurrence bounds**: m3(N) = occ_N(3) ≥ N^{c/(log log N)²} with explicit constants, hence
+  every k ≤ N^{c/(log log N)²} occurs before time N + 4. (A tower-type bound with an explicit iteration is also
+  proved.) On paper, with the Fundamental Lemma of sieve theory, the exponent improves to c/log log N.
+- **Variants**: the scheme a(n+1) = #{j ≤ n : a(j) R a(n)} for other relations R. Every positive integer occurs
+  for divisibility of g-images for any "class map" g with g(m) | m (Theorem S), for divisibility blind to any set
+  of primes that misses one prime, radical inclusion, depth-k divisibility (all large integers), the squarefree
+  enumeration and the Ω-world; in the heap-ancestor tree world no value recurs but every value occurs.
+
+## Results and their status
+
+"Machine-checked" means: proved in Lean 4 in `lean/FactorCounting`, no `sorry`, and `#print axioms` reports only
+`propext`, `Classical.choice`, `Quot.sound` (see `lean/AxCheck/AxReadme.lean`). All names below are in namespace
+`FactorCounting`.
+
+| result | Lean theorem | file (`lean/FactorCounting/`) | status |
+|---|---|---|---|
+| every positive integer occurs | `main`, `every_positive_integer_appears`, `official` (the Left to Solve statement) | MainTheorem.lean | machine-checked |
+| the same, second assembly (paper's parameters) | `main_L` | FinalL.lean | machine-checked |
+| the same, as the instance g = id of Theorem S | `Gen.main_of_classMaps` | ClassFinal.lean | machine-checked |
+| density zero: occ_N(v) ≤ εN for N ≥ N₀(v, ε) | `density_zero`, `occ_le_few'` | DensityZero.lean, DensityAll.lean | machine-checked |
+| occ_N(3) ≤ π(N) + √N + 1 | `occ_three_le` | DensityThree.lean | machine-checked |
+| rate for v ≥ 4: occ_N(v) ≤ C_v N (log₂log₂N + 1)^{v−1}/log₂N | `Rate.occ_rate` | DensityRate.lean | machine-checked |
+| tower-type first-occurrence bound | `first_occurrence_explicit` | Effective.lean | machine-checked |
+| m3(N) ≥ N^{c/(log log N)²}, N ≥ 2^(2^1626+400) | `QP.m3_quasipoly` | EffectiveQP.lean | machine-checked |
+| first occurrences / frontier, quasi-polynomial | `QP.first_occurrence_quasipoly`, `QP.frontier_quasipoly` | EffectiveQPCor.lean | machine-checked |
+| Theorem S (any class map g, g(m) ∣ m) | `Gen.theoremS`, `Gen.cofinite_of_classMap` | ClassFinal.lean, ClassAllAppear.lean | machine-checked |
+| divisibility blind to a set S of primes missing some prime | `Gen.projSet_all_appear`, `Gen.projS_all_appear` | ClassProjSet.lean, ProjSMain.lean | machine-checked |
+| radical inclusion | `Gen.rad_all_appear` | ClassAllAppear.lean | machine-checked |
+| non-transitive relations ρ ⊆ ∣ (some class recurs; large integers occur) | `RW.rw_recurs`, `RW.rw_cofinite` | RW/Final.lean | machine-checked |
+| depth-k divisibility | `Depth.depth_cofinite` | Depth/Main.lean | machine-checked |
+| Ω-world (merge₁) | `Merge.omega_all` | Merge/OmegaMain.lean | machine-checked |
+| heap-ancestor tree: no recurrence, every value occurs | `Tree.no_recurrence`, `Tree.every_value_occurs` | Tree/NoRecurrence.lean, Tree/AllAppear.lean | machine-checked |
+| squarefree enumeration | `Sqf.sqf_all_appear` | Sqf/Main.lean | machine-checked |
+| Theorem H″: m3(N) ≥ N^{c/log log N} | elementary parts only: `localised_count`, `localised_window` | Localised.lean | **paper proof**; uses the Fundamental Lemma of the sieve (Halberstam–Richert, Thm 2.5), which is cited, not formalised |
+| density rate with exponent v−2 (D-eff2) | — | — | **paper proof**, conditional on H″ |
+| merge_Y for general Y | only Y = 1 is in Lean (`Merge.omega_all`) | — | **paper proof** (`notes/05_variants.md` §14) |
+
+The paper-proof items were read by a second AI instance; they have not been refereed by humans. In the notes, the
+label "[refereed]" means exactly that.
+
+## Open problems
+
+- **Growth of M_n** (question (2)). Known: √(n−1) ≤ M_n ≤ n, and M_n ≥ n^{c/log log n} on paper. Data suggest
+  M ≈ N^{0.9}. Our methods cannot give a power N^c (`paper/10_overview.md` §1, `notes/06_model.md` Parts 10, 12).
+- **Power-law lower bound for m3(N)**. Data: m3(N) ≈ N/(log N)^4 up to N = 10^11. Proved: N^{c/(log log N)²}.
+- **Uniform multiplicity**: max_v occ_N(v) = o(N) is proved only for v ≤ V(N) → ∞ (on paper).
+- Variants still open: a(j) ∣ 2a(n), the Boolean-lattice (bits) world, and gcd > 1 (`paper/08b_scope.md` §6).
+
+## Layout
+
+- `lean/`: the Lean library (96 modules, about 17,000 lines), the Left to Solve statement it proves
+  (`OMAStatements/S_mo_376929.lean`, copied from lefttosolve2/open-math-agents, Apache-2.0), axiom checks
+  (`AxCheck/`), and `single/`: `merge.py` builds the single-file proof `single/mo-376929.candidate.lean` that
+  was submitted to Left to Solve.
+- `paper/`: `08_paper.md` (the proof of the main theorem and the density/effectivity results), `08b_scope.md`
+  (the variant worlds), `10_overview.md` (status summary).
+- `notes/`: working notes. `02_data.md` measurements, `04_theory_independent.md` the theory log,
+  `05_variants.md` variants, `06_model.md` random models and the comparison with prior work, `07_proj23.md`
+  the proj_{2,3} world and audits. Internal cross-references such as "04 §27" point into these files.
+  Working notes contain dead ends and superseded claims; the paper files and this README take precedence.
+- `compute/`: C and Python sources of the simulators and analyses, and small result tables. `fc2.c` is the main
+  simulator (`fc2 N cap`; checkpoint lines `CK N m3 m4 m5 X_f max D maxgap3 mean`). `out/1e11/checkpoints.tsv`
+  holds the run to N = 10^11 (m3 = 28,844,936, X_f = 251,292,694). Large raw outputs are not included.
+- `a369713/`: a side project on OEIS A369713 (Möbius function of factorization posets), with its own README.
+  Prior work there: Mirzavaziri and Yaqubi, arXiv:2611.18194 (explicit μ when n has a simple prime factor), and
+  trureturing issue #31640. Ours: paper proofs of partial results (vanishing of μ at the prime factorization of
+  p^k, an exponential bound on two layers of the poset, a Catalan-number theorem), an exact table of S(k) to
+  k = 67, and counterexamples to two hypotheses of a Left to Solve reduction. The main problem there is open.
+
+## Building the Lean code
+
+Toolchain `leanprover/lean4:v4.33.1` (file `lean/lean-toolchain`) and Mathlib at revision
+`0df444a360eaa60ab8c11dca51a86af692955474` (`lean/lakefile.toml`, `lean/lake-manifest.json`). The library was
+compiled against exactly this pair.
+
+    cd lean
+    lake exe cache get        # Mathlib build for the pinned revision
+    lake build                # all modules
+    lake env lean AxCheck/AxReadme.lean
+
+`lake build` with this lakefile has not been tested by us end to end (we compiled the modules one by one against
+an existing Mathlib checkout of the same revision). `build.sh` does exactly that: it runs `lake env lean` on each
+module in dependency order and writes `.olean` files to `lean/.build`. A full build takes on the order of an hour
+on one core.
+
+## License
+
+Apache License 2.0, see LICENSE. See NOTICE for third-party material and credits.

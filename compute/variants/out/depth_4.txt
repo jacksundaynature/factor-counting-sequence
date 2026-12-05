@@ -1,0 +1,21 @@
+CK depth cls1=0 n=1000 mex=77 max=208 occ3=33 maxocc=33@3 cur=4
+CK depth cls1=0 n=2000 mex=168 max=409 occ3=57 maxocc=57@3 cur=89
+CK depth cls1=0 n=5000 mex=277 max=713 occ3=95 maxocc=95@3 cur=21
+CK depth cls1=0 n=10000 mex=453 max=1434 occ3=145 maxocc=145@3 cur=314
+CK depth cls1=0 n=20000 mex=771 max=2036 occ3=216 maxocc=216@3 cur=325
+CK depth cls1=0 n=50000 mex=1554 max=4081 occ3=389 maxocc=389@3 cur=19
+CK depth cls1=0 n=100000 mex=2694 max=6613 occ3=606 maxocc=606@3 cur=2436
+CK depth cls1=0 n=200000 mex=4534 max=10731 occ3=922 maxocc=922@3 cur=7352
+CK depth cls1=0 n=500000 mex=8925 max=20564 occ3=1645 maxocc=1645@3 cur=10977
+CK depth cls1=0 n=1000000 mex=14348 max=34201 occ3=2550 maxocc=2550@3 cur=2597
+CK depth cls1=0 n=2000000 mex=21212 max=54115 occ3=3928 maxocc=3928@3 cur=15049
+CK depth cls1=0 n=5000000 mex=47279 max=107007 occ3=7012 maxocc=7012@3 cur=6502
+CK depth cls1=0 n=10000000 mex=81615 max=175154 occ3=10985 maxocc=10985@3 cur=28751
+CK depth cls1=0 n=20000000 mex=132842 max=288999 occ3=17160 maxocc=17160@3 cur=16495
+CK depth cls1=0 n=50000000 mex=253974 max=553969 occ3=31215 maxocc=31215@3 cur=24493
+CK depth cls1=0 n=100000000 mex=417677 max=911471 occ3=49221 maxocc=49221@3 cur=57042
+
+depth N=100000000: distinct=601420 mex=417677 max=911471 zeros=0 last=57042
+small v:occ(last): 1:2(1) 2:1(2) 3:49221(99996312) 4:44715(99998562) 5:42247(99997747) 6:40591(99999387) 7:39373(99998222) 8:38409(99999309) 9:37579(99996672) 10:36818(99989543) 11:36197(99991598) 12:35660(99998307)
+missing<=60:
+top: 3:49221(99996312) 4:44715(99998562) 5:42247(99997747) 6:40591(99999387) 7:39373(99998222)

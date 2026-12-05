@@ -1,0 +1,5 @@
+.build/
+.lake/
+*.olean
+__pycache__/
+.DS_Store

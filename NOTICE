@@ -1,0 +1,34 @@
+The factor-counting sequence (OEIS A124056): Lean proofs, notes and computations
+
+Licensed under the Apache License, Version 2.0 (see LICENSE).
+
+Produced with Claude, an AI system made by Anthropic.
+
+Third-party material and credits
+--------------------------------
+
+1. lean/OMAStatements/S_mo_376929.lean is copied verbatim (plus a one-line header comment) from
+   lefttosolve2/open-math-agents, file statements/mo-376929.lean, which is distributed under the
+   Apache License 2.0. https://github.com/lefttosolve2/open-math-agents
+
+2. Rank lemma. The modules lean/FactorCounting/Sqf/* (squarefree enumeration) and
+   lean/FactorCounting/Merge/OmegaRank.lean adapt the idea of the "rank lemma" from the proof of the main
+   theorem by the-omega-institute/trureturing (Apache License 2.0):
+     https://github.com/the-omega-institute/trureturing/issues/31349
+     https://github.com/the-omega-institute/trureturing/pull/31463
+   The idea: if the indices holding divisors of v are listed in time order, an index of rank j that holds v
+   itself is followed by the term j, so every rank that is not an allowed value is held by a proper divisor.
+   Our Lean code expresses this idea in our own definitions (namespaces FactorCounting.Sqf and
+   FactorCounting.Merge; the counting step uses our gen_nonvalue_count_le in GenCounter.lean). The Sqf modules
+   cite notes/06_model.md section 6, where the idea is restated in our own words.
+   No file of this repository copies source text from trureturing: their Lean identifiers
+   (sourceTerm, full_positive_occurrence, contributor_rank_bound, prime_word_*, ...) do not occur in lean/,
+   and the only text taken from their repository are theorem names and statements quoted, with attribution,
+   in notes/06_model.md and paper/08_paper.md for the comparison of the two proofs.
+   (Caveat: their source files are not stored locally, so this was checked by identifier search and by
+   reading our own files, not by a textual diff against their files.)
+
+3. Mathematical credits: the sequence is due to Leroy Quet (OEIS A124056, 2006); the occurrence question to
+   Alessandro Della Corte (MathOverflow 376929, 2020); the bound max_{j<n} F(j) >= sqrt(n-1) to Ilya Bogdanov
+   (comment on that question). The first complete proof that every positive integer occurs is the
+   trureturing proof cited in item 2.

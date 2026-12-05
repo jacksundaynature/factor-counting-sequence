@@ -1,0 +1,18 @@
+CK tree n=1000 mex=63 max=62 occ3=2 maxocc=31@40 cur=62
+CK tree n=2000 mex=97 max=96 occ3=2 maxocc=48@64 cur=70
+CK tree n=5000 mex=129 max=128 occ3=2 maxocc=64@80 cur=127
+CK tree n=10000 mex=193 max=192 occ3=2 maxocc=96@128 cur=168
+CK tree n=20000 mex=257 max=256 occ3=2 maxocc=128@160 cur=254
+CK tree n=50000 mex=419 max=418 occ3=2 maxocc=208@272 cur=418
+CK tree n=100000 mex=624 max=623 occ3=2 maxocc=304@448 cur=455
+CK tree n=200000 mex=839 max=838 occ3=2 maxocc=416@544 cur=838
+CK tree n=500000 mex=1537 max=1536 occ3=2 maxocc=768@1024 cur=1350
+CK tree n=1000000 mex=2009 max=2008 occ3=2 maxocc=985@1280 cur=2008
+CK tree n=2000000 mex=3073 max=3072 occ3=2 maxocc=1536@2048 cur=2517
+CK tree n=5000000 mex=4097 max=4096 occ3=2 maxocc=2048@2560 cur=3972
+CK tree n=10000000 mex=6145 max=6144 occ3=2 maxocc=3072@4096 cur=5294
+
+tree N=10000000: distinct=6144 mex=6145 max=6144 zeros=0 last=5294
+small v:occ(last): 1:2(1) 2:1(2) 3:2(4) 4:3(8) 5:4(15) 6:4(17) 7:5(24) 8:6(30) 9:7(49) 10:8(63) 11:8(65) 12:8(67)
+missing<=60:
+top: 4096:3072(6528560) 4097:3072(6532655) 4098:3071(6536748) 4099:3071(6540839) 4100:3069(6544928)

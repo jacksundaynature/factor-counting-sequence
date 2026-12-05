@@ -1,0 +1,20 @@
+N	event	occ3	runner_up_v	runner_up_occ	ratio
+2	new_runner_up	0	2	1	0.0000
+2	VIOLATION	0	2	1	0.0000
+6	new_runner_up	2	4	2	1.0000
+47	new_runner_up	7	8	6	1.1667
+124	new_runner_up	10	10	11	0.9091
+124	VIOLATION	10	10	11	0.9091
+129	VIOLATION	10	8	11	0.9091
+154	new_runner_up	12	9	12	1.0000
+180	new_runner_up	15	8	13	1.1538
+241	new_runner_up	17	9	15	1.1333
+266	new_runner_up	17	4	16	1.0625
+374	new_runner_up	21	9	18	1.1667
+643	new_runner_up	28	4	25	1.1200
+694	new_runner_up	29	9	26	1.1154
+776	new_runner_up	31	4	27	1.1481
+1280	new_runner_up	42	9	31	1.3548
+1374	new_runner_up	43	4	33	1.3030
+# N=1000000000 violations=3 min_ratio_occ3/runner_up(N>=1000)=1.0755 at N=2288 final_runner_up=4(557389) occ3=663902
+# D3 doubling: largest max(at 3)/max(at previous 3) for n>100: 1.3871 at n=135

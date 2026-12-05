@@ -1,0 +1,4 @@
+window_lo	num_new_primes	median(p/mean_so_far)	q10	q90	median(p/running_max)	median(pred/mean_so_far)	frac_pred_prime	frac_p>first_missing
+100000	439	6.490	4.722	9.063	0.5301	1.516	0.0000	1.0000
+1000000	2289	7.738	5.662	10.749	0.5034	1.414	0.0000	0.9996
+10000000	12692	8.962	6.708	12.511	0.4669	1.367	0.0000	1.0000

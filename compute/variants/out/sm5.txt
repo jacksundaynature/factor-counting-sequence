@@ -1,0 +1,18 @@
+CK sm5 n=1000 mex=132 max=655 occ3=3 maxocc=14@43 cur=104
+CK sm5 n=2000 mex=250 max=1198 occ3=3 maxocc=15@80 cur=324
+CK sm5 n=5000 mex=362 max=3168 occ3=3 maxocc=24@80 cur=205
+CK sm5 n=10000 mex=754 max=6239 occ3=3 maxocc=26@80 cur=577
+CK sm5 n=20000 mex=1419 max=13444 occ3=3 maxocc=27@80 cur=5629
+CK sm5 n=50000 mex=2315 max=34451 occ3=3 maxocc=29@80 cur=1743
+CK sm5 n=100000 mex=4046 max=72243 occ3=3 maxocc=29@80 cur=27293
+CK sm5 n=200000 mex=8739 max=151197 occ3=3 maxocc=34@853 cur=7345
+CK sm5 n=500000 mex=17076 max=369010 occ3=3 maxocc=39@853 cur=23652
+CK sm5 n=1000000 mex=24596 max=720869 occ3=3 maxocc=43@690 cur=7205
+CK sm5 n=2000000 mex=48331 max=1464670 occ3=3 maxocc=46@3391 cur=173084
+CK sm5 n=5000000 mex=85367 max=3703477 occ3=3 maxocc=53@3391 cur=298635
+CK sm5 n=10000000 mex=172566 max=7356212 occ3=3 maxocc=60@3391 cur=2023729
+
+sm5 N=10000000: distinct=2765347 mex=172566 max=7356212 zeros=0 last=2023729
+small v:occ(last): 1:2(1) 2:1(2) 3:3(8) 4:3(10) 5:4(37) 6:4(38) 7:4(21) 8:6(41) 9:4(55) 10:4(88) 11:6(117) 12:7(145)
+missing<=60:
+top: 3391:60(6994288) 5144:56(9763096) 1929:53(9061991) 1002:52(9298618) 2212:52(9189215)

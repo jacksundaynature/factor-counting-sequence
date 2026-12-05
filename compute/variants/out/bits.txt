@@ -1,0 +1,18 @@
+CK bits n=1000 mex=61 max=769 occ3=9 maxocc=19@23 cur=47
+CK bits n=2000 mex=176 max=1263 occ3=9 maxocc=21@23 cur=43
+CK bits n=5000 mex=341 max=4111 occ3=10 maxocc=33@41 cur=602
+CK bits n=10000 mex=690 max=8415 occ3=12 maxocc=38@48 cur=937
+CK bits n=20000 mex=964 max=18024 occ3=12 maxocc=48@172 cur=250
+CK bits n=50000 mex=1909 max=39324 occ3=13 maxocc=74@172 cur=958
+CK bits n=100000 mex=3783 max=82861 occ3=15 maxocc=90@172 cur=11507
+CK bits n=200000 mex=5739 max=165132 occ3=15 maxocc=117@319 cur=577
+CK bits n=500000 mex=12827 max=376182 occ3=16 maxocc=152@401 cur=5079
+CK bits n=1000000 mex=22522 max=811576 occ3=16 maxocc=182@584 cur=16046
+CK bits n=2000000 mex=33813 max=1861237 occ3=17 maxocc=249@822 cur=64637
+CK bits n=5000000 mex=82924 max=4711880 occ3=18 maxocc=332@2135 cur=8158
+CK bits n=10000000 mex=153879 max=8720247 occ3=19 maxocc=410@2601 cur=53152
+
+bits N=10000000: distinct=530003 mex=153879 max=8720247 zeros=0 last=53152
+small v:occ(last): 1:2(1) 2:1(2) 3:19(7407684) 4:22(8198851) 5:31(9186853) 6:27(5372967) 7:31(6158534) 8:30(6205085) 9:28(6997238) 10:33(7232172) 11:31(7394134) 12:33(7503320)
+missing<=60:
+top: 2601:410(9996514) 2730:408(9945153) 2135:405(9888382) 1819:402(9985478) 2625:402(9925261)

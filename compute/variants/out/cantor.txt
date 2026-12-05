@@ -1,0 +1,18 @@
+CK cantor n=1000 mex=115 max=812 occ3=2 maxocc=10@23 cur=645
+CK cantor n=2000 mex=121 max=1561 occ3=2 maxocc=10@23 cur=894
+CK cantor n=5000 mex=234 max=4083 occ3=2 maxocc=14@107 cur=1532
+CK cantor n=10000 mex=417 max=7884 occ3=2 maxocc=14@107 cur=2163
+CK cantor n=20000 mex=417 max=16776 occ3=2 maxocc=16@322 cur=9167
+CK cantor n=50000 mex=417 max=42252 occ3=2 maxocc=18@237 cur=9064
+CK cantor n=100000 mex=417 max=81921 occ3=2 maxocc=19@237 cur=37657
+CK cantor n=200000 mex=417 max=165079 occ3=2 maxocc=19@237 cur=13363
+CK cantor n=500000 mex=5340 max=416553 occ3=2 maxocc=21@1547 cur=275429
+CK cantor n=1000000 mex=5340 max=836580 occ3=2 maxocc=22@957 cur=23660
+CK cantor n=2000000 mex=5340 max=1673612 occ3=2 maxocc=25@2626 cur=1097725
+CK cantor n=5000000 mex=7397 max=4220997 occ3=2 maxocc=26@2626 cur=2792231
+CK cantor n=10000000 mex=20479 max=8462883 occ3=2 maxocc=26@2626 cur=1470194
+
+cantor N=10000000: distinct=4228047 mex=20479 max=8462883 zeros=0 last=1470194
+small v:occ(last): 1:2(1) 2:1(2) 3:2(4) 4:2(6) 5:2(9) 6:3(12) 7:3(14) 8:2(17) 9:2(22) 10:4(26) 11:4(28) 12:2(29)
+missing<=60:
+top: 2321:26(4678409) 2626:26(2868434) 5107:26(8976180) 11688:26(9602971) 19751:25(9397339)

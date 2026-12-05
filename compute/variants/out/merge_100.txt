@@ -1,0 +1,14 @@
+Y=100 n=1000 occ3=26 bigprime_visits=15 mex=77 max=258
+Y=100 n=2000 occ3=26 bigprime_visits=76 mex=136 max=391
+Y=100 n=5000 occ3=26 bigprime_visits=369 mex=373 max=642
+Y=100 n=10000 occ3=26 bigprime_visits=1033 mex=1038 max=1596
+Y=100 n=20000 occ3=26 bigprime_visits=2546 mex=2548 max=4607
+Y=100 n=50000 occ3=26 bigprime_visits=6762 mex=6783 max=14697
+Y=100 n=100000 occ3=26 bigprime_visits=13214 mex=13220 max=33738
+Y=100 n=200000 occ3=26 bigprime_visits=24870 mex=24943 max=71609
+Y=100 n=500000 occ3=26 bigprime_visits=56385 mex=56401 max=185497
+Y=100 n=1000000 occ3=26 bigprime_visits=104566 mex=104718 max=386450
+Y=100 n=2000000 occ3=26 bigprime_visits=193324 mex=193444 max=751555
+Y=100 n=5000000 occ3=26 bigprime_visits=437363 mex=437452 max=1824786
+Y=100 n=10000000 occ3=26 bigprime_visits=817698 mex=819292 max=3661894
+Y=100 n=20000000 occ3=26 bigprime_visits=1534606 mex=1535285 max=7854246

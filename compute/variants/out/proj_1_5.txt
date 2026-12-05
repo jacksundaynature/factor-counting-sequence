@@ -1,0 +1,18 @@
+CK proj n=1000 mex=275 max=732 occ3=4 maxocc=7@110 cur=273
+CK proj n=2000 mex=541 max=1539 occ3=4 maxocc=7@110 cur=726
+CK proj n=5000 mex=1362 max=4168 occ3=4 maxocc=7@110 cur=2030
+CK proj n=10000 mex=2660 max=8643 occ3=4 maxocc=7@110 cur=2658
+CK proj n=20000 mex=5407 max=17384 occ3=4 maxocc=8@3681 cur=6520
+CK proj n=50000 mex=13529 max=46214 occ3=4 maxocc=8@3681 cur=23419
+CK proj n=100000 mex=27111 max=93058 occ3=4 maxocc=8@3681 cur=40373
+CK proj n=200000 mex=54292 max=190270 occ3=4 maxocc=8@3681 cur=72635
+CK proj n=500000 mex=135938 max=469162 occ3=4 maxocc=9@80550 cur=350345
+CK proj n=1000000 mex=272105 max=971499 occ3=4 maxocc=9@80550 cur=539180
+CK proj n=2000000 mex=544196 max=1956573 occ3=4 maxocc=9@80550 cur=788641
+CK proj n=5000000 mex=1361103 max=4913002 occ3=4 maxocc=10@642067 cur=2432228
+CK proj n=10000000 mex=2721814 max=9831326 occ3=4 maxocc=10@642067 cur=2721804
+
+proj N=10000000: distinct=4562059 mex=2721814 max=9831326 zeros=0 last=2721804
+small v:occ(last): 1:2(1) 2:1(2) 3:4(13) 4:4(15) 5:3(23) 6:2(28) 7:3(30) 8:3(31) 9:4(35) 10:3(37) 11:2(39) 12:2(40)
+missing<=60:
+top: 642067:10(2359771) 920999:10(3385308) 1342974:10(4933196) 1408289:10(5173844) 1526687:10(5608525)
