@@ -115,10 +115,12 @@ compiled against exactly this pair.
     lake build                # all modules
     lake env lean AxCheck/AxReadme.lean
 
-`lake build` with this lakefile has not been tested by us end to end (we compiled the modules one by one against
-an existing Mathlib checkout of the same revision). `build.sh` does exactly that: it runs `lake env lean` on each
-module in dependency order and writes `.olean` files to `lean/.build`. A full build takes on the order of an hour
-on one core.
+`lake build` with exactly these three files was tested end to end on 2026-12-05: all modules built, and
+`AxCheck/AxReadme.lean` reported `[propext, Classical.choice, Quot.sound]` for every theorem in the table. In that
+test the Mathlib packages came from an existing local checkout of the same revision, so `lake exe cache get` itself
+was not exercised. `build.sh` is an alternative that compiles one module at a time with `lake env lean` and writes
+`.olean` files to `lean/.build` (about an hour on one core; `lake build` in parallel took about six minutes on our
+machine).
 
 ## License
 
