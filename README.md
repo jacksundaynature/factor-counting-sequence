@@ -98,11 +98,8 @@ label "[refereed]" means exactly that.
 - `compute/`: C and Python sources of the simulators and analyses, and small result tables. `fc2.c` is the main
   simulator (`fc2 N cap`; checkpoint lines `CK N m3 m4 m5 X_f max D maxgap3 mean`). `out/1e11/checkpoints.tsv`
   holds the run to N = 10^11 (m3 = 28,844,936, X_f = 251,292,694). Large raw outputs are not included.
-- `a369713/`: a side project on OEIS A369713 (Möbius function of factorization posets), with its own README.
-  Prior work there: Mirzavaziri and Yaqubi, arXiv:2611.18194 (explicit μ when n has a simple prime factor), and
-  trureturing issue #31640. Ours: paper proofs of partial results (vanishing of μ at the prime factorization of
-  p^k, an exponential bound on two layers of the poset, a Catalan-number theorem), an exact table of S(k) to
-  k = 67, and counterexamples to two hypotheses of a Left to Solve reduction. The main problem there is open.
+- `a369713/`: pointer to the separate repository for a side project on OEIS A369713 (Möbius function of
+  factorization posets): https://github.com/jacksundaynature/a369713-factorization-moebius
 
 ## Building the Lean code
 
