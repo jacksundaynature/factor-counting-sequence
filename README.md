@@ -75,6 +75,15 @@ We searched OEIS, arXiv, GitHub and the web on 2026-12-05 and found no earlier t
 The paper-proof items were read by a second AI instance; they have not been refereed by humans. In the notes, the
 label "[refereed]" means exactly that.
 
+## Later results on individual values (in a separate repository)
+
+Added 2026-12-05. For this sequence it is now machine-checked in Lean that **4 and 5 occur infinitely often**
+(3 was known). The argument for 5 was found by a different AI model (OpenAI Codex) and formalized and refereed by
+Claude; no human has refereed it. The Lean modules import this library and live, with notes and the referee
+reports, in https://github.com/jacksundaynature/a384336-lagged-divisor-counting (`notes/10_parent_five.md`,
+`lean/Landing/PFive.lean`, `PFour.lean`). That repository is mainly about the lag-1 variant OEIS A384336.
+Open: whether 6, and every value, occurs infinitely often.
+
 ## Open problems
 
 - **Growth of M_n** (question (2)). Known: √(n−1) ≤ M_n ≤ n, and M_n ≥ n^{c/log log n} on paper. Data suggest
