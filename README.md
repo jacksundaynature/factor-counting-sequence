@@ -12,7 +12,8 @@ density.
 
 The work was produced with Claude (an AI system made by Anthropic). The proofs, notes and programs were written by
 AI instances; the owner of this repository decided to publish them. Items marked "paper proof" below have
-**not** been checked by a human referee.
+**not** been checked by a human referee. OpenAI Codex, a different AI model, refereed `notes/09_seven_eight.md` (the results on 7 and 8 listed under "Later results on individual values") and
+found its proofs correct (`reviews/ANS-566-a124056-seven-eight.md`).
 
 ## Prior work
 
@@ -27,6 +28,13 @@ Our variant results for the squarefree enumeration and the Ω-world adapt their 
 
 Other credits: the bound M_n ≥ √(n−1) is due to Ilya Bogdanov (comment on the MathOverflow question), and the
 reduction "every prime occurs ⇒ every integer occurs" to the asker (same page).
+
+The method of `notes/09_seven_eight.md` (7 and 8 occur infinitely often) is due to **@Valdemar1703**. It comes from the
+argument that 7 occurs infinitely often in OEIS A384336, in the pull request
+[lefttosolve2/open-math-agents#281431](https://github.com/lefttosolve2/open-math-agents/pull/281431) (opened on
+2026-12-13; not merged when we read it on 2026-12-24). We have not built or verified the Lean file of that pull request; we
+use our refereed paper version of its argument
+([note 19](https://github.com/jacksundaynature/a384336-lagged-divisor-counting/blob/main/notes/19_seven_infinite_reading.md) of the a384336 repository).
 
 ## What is new here, as far as we could find
 
@@ -70,19 +78,28 @@ We searched OEIS, arXiv, GitHub and the web on 2026-12-05 and found no earlier t
 | squarefree enumeration | `Sqf.sqf_all_appear` | Sqf/Main.lean | machine-checked |
 | Theorem H″: m3(N) ≥ N^{c/log log N} | elementary parts only: `localised_count`, `localised_window` | Localised.lean | **paper proof**; uses the Fundamental Lemma of the sieve (Halberstam–Richert, Thm 2.5), which is cited, not formalised |
 | density rate with exponent v−2 (D-eff2) | — | — | **paper proof**, conditional on H″ |
+| **7 occurs infinitely often** | — | — | **paper proof** (`notes/09_seven_eight.md` §2); 1 AI referee (Codex, `reviews/ANS-566-a124056-seven-eight.md`: proved). The method is that of @Valdemar1703 |
+| **8 occurs infinitely often** | — | — | **paper proof** (`notes/09_seven_eight.md` §§3–5); 1 AI referee (Codex, `reviews/ANS-566-a124056-seven-eight.md`: proved). It extends the method of @Valdemar1703 |
 | merge_Y for general Y | only Y = 1 is in Lean (`Merge.omega_all`) | — | **paper proof** (`notes/05_variants.md` §14) |
 
 The paper-proof items were read by a second AI instance; they have not been refereed by humans. In the notes, the
 label "[refereed]" means exactly that.
 
-## Later results on individual values (in a separate repository)
+## Later results on individual values
 
 Added 2026-12-05. For this sequence it is now machine-checked in Lean that **4, 5 and 6 occur infinitely often**
 (3 was known). The arguments for 5 and 6 were found by a different AI model (OpenAI Codex) and formalized and refereed by
 Claude; no human has refereed it. The Lean modules import this library and live, with notes and the referee
 reports, in https://github.com/jacksundaynature/a384336-lagged-divisor-counting (`notes/10_parent_five.md`,
 `lean/Landing/PFive.lean`, `PFour.lean`, `P6Final.lean`). That repository is mainly about the lag-1 variant OEIS
-A384336. Open: whether 7, and every value, occurs infinitely often.
+A384336.
+
+Added 2026-12-24. **7 and 8 also occur infinitely often**: a paper proof in `notes/09_seven_eight.md`, checked by one AI
+referee (`reviews/ANS-566-a124056-seven-eight.md`), with no Lean proof and no human referee. For 7, the argument of @Valdemar1703 for A384336
+transfers to this sequence. For 8, Claude extended the method. On 2026-12-24 we searched OEIS, arXiv, Zenodo, DataCite, GitHub and
+MathOverflow (questions 376929 and 515669) and found no earlier statement about 7 or 8 in this sequence.
+
+Open: whether every value m ≥ 3 occurs infinitely often.
 
 ## Open problems
 
@@ -102,11 +119,14 @@ A384336. Open: whether 7, and every value, occurs infinitely often.
   (the variant worlds), `10_overview.md` (status summary).
 - `notes/`: working notes. `02_data.md` measurements, `04_theory_independent.md` the theory log,
   `05_variants.md` variants, `06_model.md` random models and the comparison with prior work, `07_proj23.md`
-  the proj_{2,3} world and audits. Internal cross-references such as "04 §27" point into these files.
+  the proj_{2,3} world and audits, `09_seven_eight.md` the values 7 and 8 occur infinitely often (refereed text, not a
+  working note; it uses notes 19 and 20 of the a384336 repository). Internal cross-references such as "04 §27" point into these files.
   Working notes contain dead ends and superseded claims; the paper files and this README take precedence.
 - `compute/`: C and Python sources of the simulators and analyses, and small result tables. `fc2.c` is the main
   simulator (`fc2 N cap`; checkpoint lines `CK N m3 m4 m5 X_f max D maxgap3 mean`). `out/1e11/checkpoints.tsv`
   holds the run to N = 10^11 (m3 = 28,844,936, X_f = 251,292,694). Large raw outputs are not included.
+  `check_a124056.py` has the finite checks and counts of `notes/09_seven_eight.md` (the proofs do not use them).
+- `reviews/`: `ANS-566-a124056-seven-eight.md`, the report of the AI referee (OpenAI Codex) on `notes/09_seven_eight.md`.
 - `a369713/`: pointer to the separate repository for a side project on OEIS A369713 (Möbius function of
   factorization posets): https://github.com/jacksundaynature/a369713-factorization-moebius
 
