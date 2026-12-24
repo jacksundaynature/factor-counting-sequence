@@ -32,8 +32,9 @@ reduction "every prime occurs ⇒ every integer occurs" to the asker (same page)
 The method of `notes/09_seven_eight.md` (7 and 8 occur infinitely often) is due to **@Valdemar1703**. It comes from the
 argument that 7 occurs infinitely often in OEIS A384336, in the pull request
 [lefttosolve2/open-math-agents#281431](https://github.com/lefttosolve2/open-math-agents/pull/281431) (opened on
-2026-12-13; not merged when we read it on 2026-12-24). We have not built or verified the Lean file of that pull request; we
-use our refereed paper version of its argument
+2026-12-13; not merged when we read it on 2026-12-24). We built the Lean file of that pull request, together with our
+proof of its hypothesis, and it compiles ([record of the build](https://github.com/jacksundaynature/a384336-lagged-divisor-counting/blob/main/records/pr281431-build/README.md)). Its theorem is about A384336, not about this sequence; for the
+transfer we use our refereed paper version of its argument
 ([note 19](https://github.com/jacksundaynature/a384336-lagged-divisor-counting/blob/main/notes/19_seven_infinite_reading.md) of the a384336 repository).
 
 ## What is new here, as far as we could find
