@@ -12,8 +12,8 @@ density.
 
 The work was produced with Claude (an AI system made by Anthropic). The proofs, notes and programs were written by
 AI instances; the owner of this repository decided to publish them. Items marked "paper proof" below have
-**not** been checked by a human referee. OpenAI Codex, a different AI model, refereed `notes/09_seven_eight.md`, `notes/11_nine.md` and `notes/12_ten.md` (the results on 7, 8, 9 and 10 listed under "Later results on individual values") and
-found their proofs correct (`reviews/ANS-566-a124056-seven-eight.md`, `reviews/ANS-569-a124056-nine.md`, `reviews/ANS-589-a124056-ten-confirm.md`). The first version of note 12 had a gap, which the referee repaired (`reviews/ANS-585-a124056-ten.md`).
+**not** been checked by a human referee. OpenAI Codex, a different AI model, refereed `notes/09_seven_eight.md`, `notes/11_nine.md`, `notes/12_ten.md` and `notes/13_eleven.md` (the results on 7 to 11 listed under "Later results on individual values") and
+found their proofs correct (`reviews/ANS-566-a124056-seven-eight.md`, `reviews/ANS-569-a124056-nine.md`, `reviews/ANS-589-a124056-ten-confirm.md`, `reviews/ANS-598-a124056-eleven-confirm.md`). The first versions of notes 12 and 13 each had a gap, which the referee repaired (`reviews/ANS-585-a124056-ten.md`, `reviews/ANS-591-a124056-eleven.md`).
 
 ## Prior work
 
@@ -29,7 +29,7 @@ Our variant results for the squarefree enumeration and the Ω-world adapt their 
 Other credits: the bound M_n ≥ √(n−1) is due to Ilya Bogdanov (comment on the MathOverflow question), and the
 reduction "every prime occurs ⇒ every integer occurs" to the asker (same page).
 
-The method of `notes/09_seven_eight.md` (7 and 8 occur infinitely often) is due to **@Valdemar1703**, and `notes/11_nine.md` (9) and `notes/12_ten.md` (10) build on it. It comes from the
+The method of `notes/09_seven_eight.md` (7 and 8 occur infinitely often) is due to **@Valdemar1703**, and `notes/11_nine.md` (9), `notes/12_ten.md` (10) and `notes/13_eleven.md` (11) build on it. It comes from the
 argument that 7 occurs infinitely often in OEIS A384336, in the pull request
 [lefttosolve2/open-math-agents#281431](https://github.com/lefttosolve2/open-math-agents/pull/281431) (opened on
 2026-12-13; not merged when we read it on 2026-12-24). We built the Lean file of that pull request, together with our
@@ -85,6 +85,7 @@ We searched OEIS, arXiv, GitHub and the web on 2026-12-05 and found no earlier t
 | **8 occurs infinitely often** | — | — | **paper proof** (`notes/09_seven_eight.md` §§3–5); 1 AI referee (Codex, `reviews/ANS-566-a124056-seven-eight.md`: proved). It extends the method of @Valdemar1703 |
 | **9 occurs infinitely often** | — | — | **paper proof** (`notes/11_nine.md`); 1 AI referee (Codex, `reviews/ANS-569-a124056-nine.md`: proved). It builds on the method of @Valdemar1703 |
 | **10 occurs infinitely often** | — | — | **paper proof** (`notes/12_ten.md`); 1 AI referee (Codex; `reviews/ANS-585-a124056-ten.md`: a gap, with a repair; `reviews/ANS-589-a124056-ten-confirm.md`: the repaired text is proved). It builds on the method of @Valdemar1703 |
+| **11 occurs infinitely often** | — | — | **paper proof** (`notes/13_eleven.md`); 1 AI referee (Codex; `reviews/ANS-591-a124056-eleven.md`: a gap, with a repair; `reviews/ANS-598-a124056-eleven-confirm.md`: the repaired text is proved). It builds on the method of @Valdemar1703 |
 | merge_Y for general Y | only Y = 1 is in Lean (`Merge.omega_all`) | — | **paper proof** (`notes/05_variants.md` §14) |
 
 The paper-proof items were read by a second AI instance; they have not been refereed by humans. In the notes, the
@@ -119,7 +120,11 @@ It is the Lean code of @Valdemar1703 for A384336 from pull request #281431, with
 Claude copied the lemmas used for 7 and gave new proofs of the entry lemmas that depend on the sequence (the differences listed in §2 of
 `notes/09_seven_eight.md`); the rest compiled unchanged. No human has checked it. 8, 9 and 10 still have paper proofs only.
 
-Open: whether every value m ≥ 3 occurs infinitely often. For 3 to 10 this is now known, for 8 to 10 on paper only.
+Added later on 2026-12-24. **11 also occurs infinitely often**: a paper proof in `notes/13_eleven.md`, with no Lean proof and no human referee. The AI referee found a gap in
+the first version and gave a repair (`reviews/ANS-591-a124056-eleven.md`); it then checked the repaired text and found it proved (`reviews/ANS-598-a124056-eleven-confirm.md`). The proof builds on the method of @Valdemar1703 and on
+`notes/09_seven_eight.md`, `notes/11_nine.md` and `notes/12_ten.md`. We made no separate search for earlier work on 11.
+
+Open: whether every value m ≥ 3 occurs infinitely often. For 3 to 11 this is now known, for 8 to 11 on paper only.
 
 ## Open problems
 
@@ -141,17 +146,19 @@ Open: whether every value m ≥ 3 occurs infinitely often. For 3 to 10 this is n
   `05_variants.md` variants, `06_model.md` random models and the comparison with prior work, `07_proj23.md`
   the proj_{2,3} world and audits, `09_seven_eight.md` the values 7 and 8 occur infinitely often (refereed text, not a
   working note; it uses notes 19 and 20 of the a384336 repository), `11_nine.md` the same for the value 9 (also refereed; it uses note 09),
-  `12_ten.md` the same for the value 10 (also refereed; it uses notes 09 and 11). Internal cross-references such as "04 §27" point into these files.
+  `12_ten.md` the same for the value 10 (also refereed; it uses notes 09 and 11),
+  `13_eleven.md` the same for the value 11 (also refereed; it uses notes 09, 11 and 12). Internal cross-references such as "04 §27" point into these files.
   Working notes contain dead ends and superseded claims; the paper files and this README take precedence.
 - `compute/`: C and Python sources of the simulators and analyses, and small result tables. `fc2.c` is the main
   simulator (`fc2 N cap`; checkpoint lines `CK N m3 m4 m5 X_f max D maxgap3 mean`). `out/1e11/checkpoints.tsv`
   holds the run to N = 10^11 (m3 = 28,844,936, X_f = 251,292,694). Large raw outputs are not included.
   `check_a124056.py` has the finite checks and counts of `notes/09_seven_eight.md`,
-  `check_a124056_nine.py` the finite case lists of `notes/11_nine.md`, and
-  `check_a124056_ten.py` those of `notes/12_ten.md` (the proofs do not use them).
+  `check_a124056_nine.py` the finite case lists of `notes/11_nine.md`,
+  `check_a124056_ten.py` those of `notes/12_ten.md`, and `check_a124056_eleven.py` those of `notes/13_eleven.md` (the proofs do not use them).
 - `reviews/`: `ANS-566-a124056-seven-eight.md`, the report of the AI referee (OpenAI Codex) on `notes/09_seven_eight.md`;
   `ANS-569-a124056-nine.md`, its report on `notes/11_nine.md`; `ANS-585-a124056-ten.md` and `ANS-589-a124056-ten-confirm.md`,
-  its reports on the first version and on the repaired text of `notes/12_ten.md`.
+  its reports on the first version and on the repaired text of `notes/12_ten.md`; `ANS-591-a124056-eleven.md` and
+  `ANS-598-a124056-eleven-confirm.md`, the same for `notes/13_eleven.md`.
 - `a369713/`: pointer to the separate repository for a side project on OEIS A369713 (Möbius function of
   factorization posets): https://github.com/jacksundaynature/a369713-factorization-moebius
 
