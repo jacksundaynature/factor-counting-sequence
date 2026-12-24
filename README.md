@@ -12,8 +12,8 @@ density.
 
 The work was produced with Claude (an AI system made by Anthropic). The proofs, notes and programs were written by
 AI instances; the owner of this repository decided to publish them. Items marked "paper proof" below have
-**not** been checked by a human referee. OpenAI Codex, a different AI model, refereed `notes/09_seven_eight.md` (the results on 7 and 8 listed under "Later results on individual values") and
-found its proofs correct (`reviews/ANS-566-a124056-seven-eight.md`).
+**not** been checked by a human referee. OpenAI Codex, a different AI model, refereed `notes/09_seven_eight.md` and `notes/11_nine.md` (the results on 7, 8 and 9 listed under "Later results on individual values") and
+found their proofs correct (`reviews/ANS-566-a124056-seven-eight.md`, `reviews/ANS-569-a124056-nine.md`).
 
 ## Prior work
 
@@ -29,7 +29,7 @@ Our variant results for the squarefree enumeration and the Ω-world adapt their 
 Other credits: the bound M_n ≥ √(n−1) is due to Ilya Bogdanov (comment on the MathOverflow question), and the
 reduction "every prime occurs ⇒ every integer occurs" to the asker (same page).
 
-The method of `notes/09_seven_eight.md` (7 and 8 occur infinitely often) is due to **@Valdemar1703**. It comes from the
+The method of `notes/09_seven_eight.md` (7 and 8 occur infinitely often) is due to **@Valdemar1703**, and `notes/11_nine.md` (9) builds on it. It comes from the
 argument that 7 occurs infinitely often in OEIS A384336, in the pull request
 [lefttosolve2/open-math-agents#281431](https://github.com/lefttosolve2/open-math-agents/pull/281431) (opened on
 2026-12-13; not merged when we read it on 2026-12-24). We built the Lean file of that pull request, together with our
@@ -81,6 +81,7 @@ We searched OEIS, arXiv, GitHub and the web on 2026-12-05 and found no earlier t
 | density rate with exponent v−2 (D-eff2) | — | — | **paper proof**, conditional on H″ |
 | **7 occurs infinitely often** | — | — | **paper proof** (`notes/09_seven_eight.md` §2); 1 AI referee (Codex, `reviews/ANS-566-a124056-seven-eight.md`: proved). The method is that of @Valdemar1703 |
 | **8 occurs infinitely often** | — | — | **paper proof** (`notes/09_seven_eight.md` §§3–5); 1 AI referee (Codex, `reviews/ANS-566-a124056-seven-eight.md`: proved). It extends the method of @Valdemar1703 |
+| **9 occurs infinitely often** | — | — | **paper proof** (`notes/11_nine.md`); 1 AI referee (Codex, `reviews/ANS-569-a124056-nine.md`: proved). It builds on the method of @Valdemar1703 |
 | merge_Y for general Y | only Y = 1 is in Lean (`Merge.omega_all`) | — | **paper proof** (`notes/05_variants.md` §14) |
 
 The paper-proof items were read by a second AI instance; they have not been refereed by humans. In the notes, the
@@ -100,7 +101,11 @@ referee (`reviews/ANS-566-a124056-seven-eight.md`), with no Lean proof and no hu
 transfers to this sequence. For 8, Claude extended the method. On 2026-12-24 we searched OEIS, arXiv, Zenodo, DataCite, GitHub and
 MathOverflow (questions 376929 and 515669) and found no earlier statement about 7 or 8 in this sequence.
 
-Open: whether every value m ≥ 3 occurs infinitely often.
+Added later on 2026-12-24. **9 also occurs infinitely often**: a paper proof in `notes/11_nine.md`, checked by one AI referee (`reviews/ANS-569-a124056-nine.md`), with no Lean
+proof and no human referee. It builds on the method of @Valdemar1703 and on Theorem 1 and Lemma 3 of `notes/09_seven_eight.md`; Claude added limit functions
+for the counts and products of three primes. We made no separate search for earlier work on 9.
+
+Open: whether every value m ≥ 3 occurs infinitely often. For 3 to 9 this is now known, for 7, 8 and 9 on paper only.
 
 ## Open problems
 
@@ -121,13 +126,15 @@ Open: whether every value m ≥ 3 occurs infinitely often.
 - `notes/`: working notes. `02_data.md` measurements, `04_theory_independent.md` the theory log,
   `05_variants.md` variants, `06_model.md` random models and the comparison with prior work, `07_proj23.md`
   the proj_{2,3} world and audits, `09_seven_eight.md` the values 7 and 8 occur infinitely often (refereed text, not a
-  working note; it uses notes 19 and 20 of the a384336 repository). Internal cross-references such as "04 §27" point into these files.
+  working note; it uses notes 19 and 20 of the a384336 repository), `11_nine.md` the same for the value 9 (also refereed; it uses note 09). Internal cross-references such as "04 §27" point into these files.
   Working notes contain dead ends and superseded claims; the paper files and this README take precedence.
 - `compute/`: C and Python sources of the simulators and analyses, and small result tables. `fc2.c` is the main
   simulator (`fc2 N cap`; checkpoint lines `CK N m3 m4 m5 X_f max D maxgap3 mean`). `out/1e11/checkpoints.tsv`
   holds the run to N = 10^11 (m3 = 28,844,936, X_f = 251,292,694). Large raw outputs are not included.
-  `check_a124056.py` has the finite checks and counts of `notes/09_seven_eight.md` (the proofs do not use them).
-- `reviews/`: `ANS-566-a124056-seven-eight.md`, the report of the AI referee (OpenAI Codex) on `notes/09_seven_eight.md`.
+  `check_a124056.py` has the finite checks and counts of `notes/09_seven_eight.md`, and
+  `check_a124056_nine.py` the finite case lists of `notes/11_nine.md` (the proofs do not use them).
+- `reviews/`: `ANS-566-a124056-seven-eight.md`, the report of the AI referee (OpenAI Codex) on `notes/09_seven_eight.md`;
+  `ANS-569-a124056-nine.md`, its report on `notes/11_nine.md`.
 - `a369713/`: pointer to the separate repository for a side project on OEIS A369713 (Möbius function of
   factorization posets): https://github.com/jacksundaynature/a369713-factorization-moebius
 

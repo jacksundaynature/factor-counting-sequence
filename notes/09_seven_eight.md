@@ -19,6 +19,8 @@ The proofs below are to be read together with notes 19 and 20: the facts (0.1)�
 
 There is no Lean proof of these statements. That 3, 4, 5 and 6 occur infinitely often in A124056 is proved in Lean (note 10); we use 3, 4 and 5.
 
+**Used later.** `notes/11_nine.md` proves that 9 occurs infinitely often. It uses Theorem 1, Lemma 2′ and Lemma 3. Nothing here depends on it.
+
 **What the referee saw.** OpenAI Codex read this text (`reviews/ANS-566-a124056-seven-eight.md`): Theorems 1, 2 and 4, Lemmas 3, 5 and 6, the transfer of Lemma 2′ and Proposition C, and §5 are proved. It asked for two clarifications of wording, made here after the report: the row for the value 4 in the table of §2, and the words "the rightmost expression in (1)" in §1. The status texts and the references also changed after the report; the proofs did not.
 The pull request named below gives the same family of models for its own proof, so the referee may not be independent of the source of the method.
 
