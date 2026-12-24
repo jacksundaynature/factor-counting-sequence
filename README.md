@@ -84,7 +84,7 @@ We searched OEIS, arXiv, GitHub and the web on 2026-12-05 and found no earlier t
 | **7 occurs infinitely often** | `Parent.seven_infinite`, `Parent.seven_infinite_official` (the Left to Solve definition) | `lean/Landing/P7Final.lean`, `P7Port.lean` in [a384336-lagged-divisor-counting](https://github.com/jacksundaynature/a384336-lagged-divisor-counting) (they import this library) | machine-checked: the Lean proof of @Valdemar1703 for A384336 ([lefttosolve2/open-math-agents#281431](https://github.com/lefttosolve2/open-math-agents/pull/281431)), transferred, with the credits of that file kept. Also a paper proof (`notes/09_seven_eight.md` §2); 1 AI referee (Codex, `reviews/ANS-566-a124056-seven-eight.md`: proved). The method is that of @Valdemar1703 |
 | **8 occurs infinitely often** | `Parent.eight_infinite`, `Parent.eight_infinite_official` (the Left to Solve definition) | `lean/Landing/P8Final.lean` (with `P8Fast`, `P8Layout`, `P8Emit`, `P8Steady`) in [a384336-lagged-divisor-counting](https://github.com/jacksundaynature/a384336-lagged-divisor-counting) (they import this library) | machine-checked: a formalization of the paper proof. Also the paper proof (`notes/09_seven_eight.md` §§3–5); 1 AI referee (Codex, `reviews/ANS-566-a124056-seven-eight.md`: proved). It extends the method of @Valdemar1703 |
 | **9 occurs infinitely often** | `Parent.nine_infinite`, `Parent.nine_infinite_official` (the Left to Solve definition) | `lean/Landing/P9Final.lean` (with `P9Fast` to `P9Stages`) in [a384336-lagged-divisor-counting](https://github.com/jacksundaynature/a384336-lagged-divisor-counting) (they import this library) | machine-checked: a formalization of the paper proof, with some changes of technique (see `notes/11_nine.md`, Status). Also the paper proof (`notes/11_nine.md`); 1 AI referee (Codex, `reviews/ANS-569-a124056-nine.md`: proved). It builds on the method of @Valdemar1703 |
-| **10 occurs infinitely often** | — | — | **paper proof** (`notes/12_ten.md`); 1 AI referee (Codex; `reviews/ANS-585-a124056-ten.md`: a gap, with a repair; `reviews/ANS-589-a124056-ten-confirm.md`: the repaired text is proved). It builds on the method of @Valdemar1703 |
+| **10 occurs infinitely often** | `Parent.ten_infinite`, `Parent.ten_infinite_official` (the Left to Solve definition) | `lean/Landing/P10Final.lean` (with `P10Fast` to `P10Triple5`) in [a384336-lagged-divisor-counting](https://github.com/jacksundaynature/a384336-lagged-divisor-counting) (they import this library) | machine-checked: a formalization of the paper proof, with some changes in its §§3–4 (see `notes/12_ten.md`, Status). Also the **paper proof** (`notes/12_ten.md`); 1 AI referee (Codex; `reviews/ANS-585-a124056-ten.md`: a gap, with a repair; `reviews/ANS-589-a124056-ten-confirm.md`: the repaired text is proved). It builds on the method of @Valdemar1703 |
 | **11 occurs infinitely often** | — | — | **paper proof** (`notes/13_eleven.md`); 1 AI referee (Codex; `reviews/ANS-591-a124056-eleven.md`: a gap, with a repair; `reviews/ANS-598-a124056-eleven-confirm.md`: the repaired text is proved). It builds on the method of @Valdemar1703 |
 | **12 occurs infinitely often** | — | — | **paper proof** (`notes/14_twelve.md`); 1 AI referee (Codex; `reviews/ANS-605-a124056-twelve.md`: a gap, with a repair; `reviews/ANS-610-a124056-twelve-confirm.md`: the repaired text is correct). It builds on the method of @Valdemar1703 and uses that 11 is infinite |
 | merge_Y for general Y | only Y = 1 is in Lean (`Merge.omega_all`) | — | **paper proof** (`notes/05_variants.md` §14) |
@@ -143,9 +143,17 @@ Added later on 2026-12-25. **9 is now machine-checked in Lean as well**: `Factor
 https://github.com/jacksundaynature/a384336-lagged-divisor-counting (no `sorry`; the axioms are only propext, Classical.choice, Quot.sound).
 Claude formalized `notes/11_nine.md` (Lemma N1, the limit functions of §2, Lemma 7 of §3 for two and three primes, and §§4–6), with some changes
 of technique, listed in the status of the note. The counting lemmas come from the Lean proofs for 7 and 8. No human and no referee has read these files.
-10, 11 and 12 still have paper proofs only.
+Added later on 2026-12-25. **10 is now machine-checked in Lean as well**: `FactorCounting.Parent.ten_infinite : {n | F n = 10}.Infinite`, and
+`ten_infinite_official` for the Left to Solve definition, in `lean/Landing/P10Final.lean` (with `P10Fast` to `P10Triple5`, ten files) of
+https://github.com/jacksundaynature/a384336-lagged-divisor-counting (no `sorry`; the axioms are only propext, Classical.choice, Quot.sound).
+Claude formalized `notes/12_ten.md` (Lemma Z, the facts of §2, Proposition 1 and §4) with the techniques of the Lean proof for 9 and some
+changes in §§3–4, listed in the status of the note. No human and no referee has read these files.
+`Parent.ten_infinite_official` is stated for the official definition `OMA.S_mo_376929.F` (the copy of the Left to Solve
+statement file in `lean/OMAStatements/S_mo_376929.lean`), the same definition as in `Parent.nine_infinite_official`; it follows
+from `Parent.ten_infinite` by `FactorCounting.F_eq_official`.
+11 and 12 still have paper proofs only.
 
-Open: whether every value m ≥ 3 occurs infinitely often. For 3 to 12 this is now known, for 10 to 12 on paper only.
+Open: whether every value m ≥ 3 occurs infinitely often. For 3 to 12 this is now known, for 11 and 12 on paper only.
 
 ## Open problems
 
