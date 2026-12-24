@@ -6,7 +6,7 @@
 
 **Notation.** a(1) = 1 and a(t+1) = #{s ≤ t : a(s) | a(t)}. The notation is that of `notes/09_seven_eight.md`; Lemma 1 (inversion), Lemma 2′ and the facts (0.x) are those named there. "Note 19" is [19_seven_infinite_reading.md](https://github.com/jacksundaynature/a384336-lagged-divisor-counting/blob/main/notes/19_seven_infinite_reading.md) of the repository a384336-lagged-divisor-counting.
 
-**Used later.** `notes/12_ten.md` and `notes/13_eleven.md` prove that 10 and 11 occur infinitely often. They use the limit functions and Lemma 7 of §§2–3, but not Theorem 5. Nothing here depends on it.
+**Used later.** `notes/12_ten.md`, `notes/13_eleven.md` and `notes/14_twelve.md` prove that 10, 11 and 12 occur infinitely often. They use the limit functions and Lemma 7 of §§2–3, but not Theorem 5. Nothing here depends on it.
 
 **What the referee saw.** OpenAI Codex read this text and found all steps proved. It called two arguments compressed and supplied the details: the estimate (1) in §2, and the case r(s) = 6 in §5. They are written out here, after the report. The status texts and the references also changed after the report; the rest of the proof did not. The pull request named below gives the same family of models for its own proof, so the referee may not be independent of the source of the method.
 
