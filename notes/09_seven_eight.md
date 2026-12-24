@@ -13,11 +13,11 @@ The proofs below are to be read together with notes 19 and 20: the facts (0.1)�
 | | Statement (A124056) | Status (2026-12-24) |
 |---|---|---|
 | **Theorem 1** | 7 occurs infinitely often. | hand proof: the proof of note 19 transfers (§2). 1 AI referee (`reviews/ANS-566`: proved). **Lean** (added after the report): `Parent.seven_infinite`, in [a384336-lagged-divisor-counting](https://github.com/jacksundaynature/a384336-lagged-divisor-counting), `lean/Landing/P7Final.lean` |
-| **Theorem 2** | 8 occurs infinitely often. | hand proof (§§3–5). Uses Theorem 1 and Proposition C of note 20. 1 AI referee (`reviews/ANS-566`: proved) |
+| **Theorem 2** | 8 occurs infinitely often. | hand proof (§§3–5). Uses Theorem 1 and Proposition C of note 20. 1 AI referee (`reviews/ANS-566`: proved). **Lean** (added after the report): `Parent.eight_infinite`, in [a384336-lagged-divisor-counting](https://github.com/jacksundaynature/a384336-lagged-divisor-counting), `lean/Landing/P8Final.lean` |
 | **Lemma 3** | V_N ≥ U_N^{1−o(1)}, without any hypothesis. | hand proof (§3). 1 AI referee (`reviews/ANS-566`: proved) |
 | **Theorem 4** (A384336, not A124056) | If 8 occurs only finitely often in A384336, then all but finitely many primes occur exactly five times. | hand proof (§6). Uses the main result of note 19 and Theorem H of note 20. 1 AI referee (`reviews/ANS-566`: proved). It is also Corollary 3 of note 20 |
 
-Theorem 1 is now also proved in Lean (added after the referee's report): the Lean code of the pull request named below, with new proofs of the entry lemmas that depend on the sequence, compiles for A124056 (`lean/Landing/P7Port.lean` and `P7Final.lean` of the a384336 repository). There is no Lean proof of the other statements. That 3, 4, 5 and 6 occur infinitely often in A124056 is proved in Lean (note 10); we use 3, 4 and 5.
+Theorem 1 is now also proved in Lean (added after the referee's report): the Lean code of the pull request named below, with new proofs of the entry lemmas that depend on the sequence, compiles for A124056 (`lean/Landing/P7Port.lean` and `P7Final.lean` of the a384336 repository). Theorem 2 is also proved in Lean (added later): Lemmas 3, 5 and 6, (4.1), Proposition C of note 20 with Table 1, and §5 are formalized in `lean/Landing/P8Fast.lean` to `P8Final.lean` of the a384336 repository. There is no Lean proof of Theorem 4. That 3, 4, 5 and 6 occur infinitely often in A124056 is proved in Lean (note 10); we use 3, 4 and 5.
 
 **Used later.** `notes/11_nine.md` proves that 9 occurs infinitely often. It uses Theorem 1, Lemma 2′ and Lemma 3. `notes/12_ten.md` and `notes/13_eleven.md` prove the same for 10 and 11; they use these and Lemma 1. Nothing here depends on them.
 
