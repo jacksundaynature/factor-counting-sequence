@@ -36,6 +36,8 @@ argument that 7 occurs infinitely often in OEIS A384336, in the pull request
 proof of its hypothesis, and it compiles ([record of the build](https://github.com/jacksundaynature/a384336-lagged-divisor-counting/blob/main/records/pr281431-build/README.md)). Its theorem is about A384336, not about this sequence; for the
 transfer we use our refereed paper version of its argument
 ([note 19](https://github.com/jacksundaynature/a384336-lagged-divisor-counting/blob/main/notes/19_seven_infinite_reading.md) of the a384336 repository).
+For 7 there is now also a Lean proof. It transfers the Lean code of that pull request itself, with the credits of that file kept
+(@thehalvo, @csjune, @ZedingZhang, @wzwzwz9394); see "Later results on individual values".
 
 ## What is new here, as far as we could find
 
@@ -79,7 +81,7 @@ We searched OEIS, arXiv, GitHub and the web on 2026-12-05 and found no earlier t
 | squarefree enumeration | `Sqf.sqf_all_appear` | Sqf/Main.lean | machine-checked |
 | Theorem H″: m3(N) ≥ N^{c/log log N} | elementary parts only: `localised_count`, `localised_window` | Localised.lean | **paper proof**; uses the Fundamental Lemma of the sieve (Halberstam–Richert, Thm 2.5), which is cited, not formalised |
 | density rate with exponent v−2 (D-eff2) | — | — | **paper proof**, conditional on H″ |
-| **7 occurs infinitely often** | — | — | **paper proof** (`notes/09_seven_eight.md` §2); 1 AI referee (Codex, `reviews/ANS-566-a124056-seven-eight.md`: proved). The method is that of @Valdemar1703 |
+| **7 occurs infinitely often** | `Parent.seven_infinite`, `Parent.seven_infinite_official` (the Left to Solve definition) | `lean/Landing/P7Final.lean`, `P7Port.lean` in [a384336-lagged-divisor-counting](https://github.com/jacksundaynature/a384336-lagged-divisor-counting) (they import this library) | machine-checked: the Lean proof of @Valdemar1703 for A384336 ([lefttosolve2/open-math-agents#281431](https://github.com/lefttosolve2/open-math-agents/pull/281431)), transferred, with the credits of that file kept. Also a paper proof (`notes/09_seven_eight.md` §2); 1 AI referee (Codex, `reviews/ANS-566-a124056-seven-eight.md`: proved). The method is that of @Valdemar1703 |
 | **8 occurs infinitely often** | — | — | **paper proof** (`notes/09_seven_eight.md` §§3–5); 1 AI referee (Codex, `reviews/ANS-566-a124056-seven-eight.md`: proved). It extends the method of @Valdemar1703 |
 | **9 occurs infinitely often** | — | — | **paper proof** (`notes/11_nine.md`); 1 AI referee (Codex, `reviews/ANS-569-a124056-nine.md`: proved). It builds on the method of @Valdemar1703 |
 | **10 occurs infinitely often** | — | — | **paper proof** (`notes/12_ten.md`); 1 AI referee (Codex; `reviews/ANS-585-a124056-ten.md`: a gap, with a repair; `reviews/ANS-589-a124056-ten-confirm.md`: the repaired text is proved). It builds on the method of @Valdemar1703 |
@@ -110,7 +112,14 @@ Added later on 2026-12-24. **10 also occurs infinitely often**: a paper proof in
 the first version and gave a repair (`reviews/ANS-585-a124056-ten.md`); it then checked the repaired text and found it proved (`reviews/ANS-589-a124056-ten-confirm.md`). The proof builds on the method of @Valdemar1703, on
 `notes/09_seven_eight.md` (7 is infinite, and Lemma 3) and on `notes/11_nine.md` (limit functions and random products). We made no separate search for earlier work on 10.
 
-Open: whether every value m ≥ 3 occurs infinitely often. For 3 to 10 this is now known, for 7 to 10 on paper only.
+Added later on 2026-12-24. **7 is now machine-checked in Lean**: `FactorCounting.Parent.seven_infinite : {n | F n = 7}.Infinite`, and
+`seven_infinite_official` for the Left to Solve definition, in `lean/Landing/P7Final.lean` and `P7Port.lean` of
+https://github.com/jacksundaynature/a384336-lagged-divisor-counting (no `sorry`; the axioms are only propext, Classical.choice, Quot.sound).
+It is the Lean code of @Valdemar1703 for A384336 from pull request #281431, with the credits of that file kept (@thehalvo, @csjune, @ZedingZhang, @wzwzwz9394).
+Claude copied the lemmas used for 7 and gave new proofs of the entry lemmas that depend on the sequence (the differences listed in §2 of
+`notes/09_seven_eight.md`); the rest compiled unchanged. No human has checked it. 8, 9 and 10 still have paper proofs only.
+
+Open: whether every value m ≥ 3 occurs infinitely often. For 3 to 10 this is now known, for 8 to 10 on paper only.
 
 ## Open problems
 
